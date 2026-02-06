@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    max-width: 330px;
+    width: 90%;
+    z-index: 2;
+    position: relative;
+  }
+
+  h1 {
+    color: #e63946;
+    margin-bottom: 15px;
+  }
+
+  button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin: 8px;
+  }
+
+  #yes {
+    background: #2ecc71;
+    color: white;
+    font-weight: bold;
+  }
+
+  #no {
+    background: #e74c3c;
+    color: white;
+    position: absolute;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 15px;
+  }
+
+  /* 🌹 Rose petals */
+  .petal {
+    position: fixed;
+    top: -20px;
+    font-size: 22px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* 🎉 Confetti */
+  .confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: 0;
+    animation: confettiFall 3s linear forwards;
+  }
+
+  @keyframes confettiFall {
+    to {
+      transform: translateY(110vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Romantic Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <!-- 🎁 CUSTOM NAME HERE -->
+  <h1>💖 Will you be my Valentine, <span id="name">Revaa</span>? 💖</h1>
+
+  <div id="buttons">
+    <button id="yes" onclick="yesClicked()">Yes 😍</button>
+    <button id="no" onmouseover="escapeNo()" ontouchstart="escapeNo()">No 🙈</button>
+  </div>
+
+  <!-- 📸 Photo Reveal -->
+  <div id="reveal" class="hidden">
+    <h2>💌 I knew it! 💌</h2>
+    <p>You just made my day 🥰</p>
+    <img src="IMG_2168.jpeg" alt="Us 💖" style="animation: fadeIn 1.5s ease-in-out;">
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  let scale = 1;
+
+  function escapeNo() {
+    const x = Math.random() * (window.innerWidth - 80);
+    const y = Math.random() * (window.innerHeight - 80);
+    scale -= 0.08;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform = `scale(${scale})`;
+
+    if (scale <= 0.4) {
+      noBtn.innerText = "Yes 😅";
+      noBtn.style.background = "#2ecc71";
+    }
+  }
+
+  function yesClicked() {
+    document.getElementById("buttons").style.display = "none";
+    document.getElementById("reveal").classList.remove("hidden");
+    confettiBlast();
+  }
+
+  /* 🎉 Confetti blast */
+  function confettiBlast() {
+    for (let i = 0; i < 120; i++) {
+      const conf = document.createElement("div");
+      conf.className = "confetti";
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.background =
+        `hsl(${Math.random() * 360}, 100%, 50%)`;
+      conf.style.animationDuration =
+        Math.random() * 2 + 2 + "s";
+      document.body.appendChild(conf);
+
+      setTimeout(() => conf.remove(), 3000);
+    }
+  }
+
+  /* 🌹 Rose petals animation */
+  setInterval(() => {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerText = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration =
+      Math.random() * 4 + 4 + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 8000);
+  }, 350);
+</script>
+
+</body>
+</html>
+
